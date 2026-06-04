@@ -184,11 +184,19 @@ JWT_EXPIRES_IN=7d
 CORS_ORIGIN=http://localhost:5173
 ```
 
+### Generate AES Secret Key
+
+Generate a secure 512-bit key:
+Algorithm - HS512
+
+````bash
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+
 ### Start Backend
 
 ```bash
 npm run dev
-```
+````
 
 Backend runs on:
 
@@ -210,13 +218,22 @@ cp .env.example .env
 
 ```env
 VITE_API_BASE_URL=http://localhost:5000/api
+VITE_AES_SECRET_KEY=your_secret_key_here
 ```
+
+### Generate AES Secret Key
+
+Generate a secure 256-bit key:
+Algorithm - AES-256
+
+````bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 ### Start Frontend
 
 ```bash
 npm run dev
-```
+````
 
 Frontend runs on:
 
